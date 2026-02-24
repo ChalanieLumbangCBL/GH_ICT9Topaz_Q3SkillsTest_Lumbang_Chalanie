@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Skills Test</title>
+</head>
+<style>
+body{
+    margin:0;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background: url("https://wallpaper-house.com/data/out/5/wallpaper2you_57798.jpg") no-repeat center center/cover;
+}
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 30px;
+    background:#111;
+    color:white;
+}
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin-right:15px;
+}
+.navbar .btn{
+    background:#0d6dfd60;
+    padding:6px 12px;
+    border-radius:5px;
+}
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:90vh;
+}
+.card{
+    background:rgba(78, 117, 122, 0.423);
+    width:400px;
+    padding:30px;
+    border-radius:10px;
+    color:white;
+}
+.card h2{
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:8px;
+    margin:6px 0;
+    border:none;
+    border-radius:5px;
+}
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+.upload-btn{
+    background:#5363bba7;
+}
+.create-btn{
+    background:#5363bba7;
+}
+.cancel-btn{
+    background:#ddd;
+}
+.popup{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#333;
+    color:white;
+    padding:15px 25px;
+    border-radius:8px;
+    display:none;
+    z-index:1000;
+}
+.popup button{
+    background:#333;
+    color:white;
+    margin-top:10px;
+    padding:5px 15px;
+}
+</style>
+</head>
+<body>
+<div class="navbar">
+    <div>
+        <a href="1">Home</a>
+        <a href="2">Fare Matrix</a>
+        <a href="3">Schedule</a>
+        <a href="4">Help</a>
+    </div>
+    <div>
+        <a href="1">Book Now</a>
+        <a href="2" class="btn">Create Account</a>
+    </div>
+</div>
+<div class="container">
+    <div class="card">
+        <h2>REGISTRATION</h2>
+        <input type="file" id="photo">
+        <button class="upload-btn" onclick="uploadPhoto()">Upload Photo</button>
+        <input type="text" placeholder="First Name">
+        <input type="text" placeholder="Last Name">
+        <input type="text" placeholder="Contact Number">
+        <input type="email" placeholder="Email">
+        <input type="text" placeholder="Enter your username">
+        <input type="password" placeholder="Enter your password">
+        <label>
+            <input type="checkbox"> I accept the Terms & Privacy Policy
+        </label>
+        <button class="create-btn" onclick="createAccount()">Create my account</button>
+        <button class="cancel-btn" onclick="resetForm()">Cancel</button>
+    </div>
+</div>
+<div id="popup" class="popup">
+    <p id="popupMessage"></p>
+    <button onclick="closePopup()">OK</button>
+</div>
+<script>
+function uploadPhoto(){
+    let fileInput = document.getElementById("photo");
+    if(fileInput.files.length > 0){
+        showPopup("Your profile pic has been uploaded.");
+    } else {
+        showPopup("Please choose a file first.");
+    }
+}
+function createAccount(){
+    showPopup("To register, click OK");
+}
+function showPopup(message){
+    document.getElementById("popupMessage").innerText = message;
+    document.getElementById("popup").style.display = "block";
+}
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+function resetForm(){
+    location.reload();
+}
+</script>
+</body>
+</html>
